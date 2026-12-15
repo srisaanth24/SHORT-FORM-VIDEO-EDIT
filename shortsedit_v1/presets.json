@@ -1,0 +1,723 @@
+{
+  "_doc": "Caption/motion presets distilled from the reference reels (see references/style-analysis.md). Sizes are % of frame HEIGHT for a 9:16 frame (1080x1920: 1% = 19.2 px); for a 16:9 frame the build step multiplies them by 1.75. Positions are % of frame width/height; 'layout_landscape' replaces 'layout' when the frame is wider than tall. 'fonts' list preferred families first; the build step uses fonts.json or the first family. 'auto_hero': false means plan_beats.py marks no hero words by itself. Colours are hex. 'keep_punct': true keeps trailing . and , in captions (they are dropped otherwise). grade: contrast, saturation, warmth, exposure (multiplier), vignette, grain.",
+  "presets": {
+    "serif-swap": {
+      "name": "Serif Swap (clean yellow, sans + italic serif)",
+      "fonts": {
+        "lead": {
+          "families": [
+            "Satoshi",
+            "General Sans",
+            "Inter",
+            "Poppins"
+          ],
+          "style": "Black",
+          "size": 3.0
+        },
+        "hero": {
+          "families": [
+            "Instrument Serif",
+            "Playfair Display",
+            "DM Serif Display",
+            "Libre Caslon Text"
+          ],
+          "style": "Italic",
+          "size": 6.6
+        },
+        "small": {
+          "families": [
+            "Satoshi",
+            "Inter",
+            "Poppins"
+          ],
+          "style": "Bold",
+          "size": 1.7
+        }
+      },
+      "colors": {
+        "lead": "#F2D33C",
+        "hero": "#F2D33C",
+        "small": "#F2D33C",
+        "card_bg": "#FFFFFF",
+        "card_fg": "#111111",
+        "card_alt_bg": "#000000",
+        "card_alt_fg": "#F2D33C"
+      },
+      "beat": {
+        "max_words": 5,
+        "max_lines": 3,
+        "max_chars_line": 20,
+        "build": "accumulate",
+        "pause_split": 0.35
+      },
+      "layout": {
+        "mode": "center",
+        "x": 50,
+        "y": 38,
+        "justify": "center",
+        "line_gap": 1.12
+      },
+      "reveal": {
+        "frames": 5,
+        "blur": 28,
+        "rise": 0,
+        "scale_from": 94,
+        "opacity_from": 0,
+        "per": "word"
+      },
+      "exit": {
+        "type": "blurout",
+        "frames": 4,
+        "scale_to": 96
+      },
+      "behind_subject": false,
+      "punch": {
+        "on": "sentence",
+        "scales": [
+          100,
+          112
+        ],
+        "hero_push": 0
+      },
+      "grade": {
+        "vignette": 0.35,
+        "grain": 0.06,
+        "contrast": 1.08,
+        "saturation": 0.9,
+        "exposure": 0.9
+      },
+      "sfx": {
+        "hero": "pop_soft",
+        "beat_in": null,
+        "card": "whoosh_short",
+        "broll": "whoosh_short"
+      },
+      "cards": true,
+      "layout_landscape": {
+        "mode": "side",
+        "x": 62,
+        "y": 38,
+        "justify": "left",
+        "line_gap": 1.05
+      }
+    },
+    "pop-gradient": {
+      "name": "Pop Gradient (lead-in + glowing gradient hero word)",
+      "fonts": {
+        "lead": {
+          "families": [
+            "Inter",
+            "Helvetica Neue",
+            "Poppins"
+          ],
+          "style": "SemiBold",
+          "size": 3.1
+        },
+        "hero": {
+          "families": [
+            "Inter",
+            "Archivo Black",
+            "Poppins"
+          ],
+          "style": "Black",
+          "size": 7.0
+        },
+        "small": {
+          "families": [
+            "Inter",
+            "Poppins"
+          ],
+          "style": "Medium",
+          "size": 2.2
+        }
+      },
+      "colors": {
+        "lead": "#FFFFFF",
+        "hero": "#FF7A1A",
+        "hero_grad": [
+          "#FFB21A",
+          "#FF3D1A"
+        ],
+        "hero_alt": [
+          [
+            "#FF4FD8",
+            "#B300FF"
+          ],
+          [
+            "#F4FF2E",
+            "#D8FF00"
+          ],
+          [
+            "#38E1FF",
+            "#2B6BFF"
+          ]
+        ],
+        "small": "#FFFFFF",
+        "glow": 0.6
+      },
+      "beat": {
+        "max_words": 6,
+        "max_lines": 3,
+        "max_chars_line": 18,
+        "build": "accumulate",
+        "pause_split": 0.3
+      },
+      "layout": {
+        "mode": "center",
+        "x": 50,
+        "y": 50,
+        "justify": "center",
+        "line_gap": 0.95
+      },
+      "reveal": {
+        "frames": 4,
+        "blur": 16,
+        "rise": 18,
+        "scale_from": 80,
+        "opacity_from": 0,
+        "per": "word"
+      },
+      "exit": {
+        "type": "cut",
+        "frames": 0
+      },
+      "behind_subject": true,
+      "punch": {
+        "on": "hero",
+        "scales": [
+          100,
+          110
+        ],
+        "hero_push": 6
+      },
+      "grade": {
+        "vignette": 0.45,
+        "grain": 0.0,
+        "contrast": 1.1,
+        "saturation": 1.05
+      },
+      "sfx": {
+        "hero": "pop",
+        "beat_in": "tick",
+        "card": "whoosh",
+        "icon": "pop_bright"
+      },
+      "cards": false
+    },
+    "cinema-layered": {
+      "name": "Cinema Layered (thin + heavy neon + tiny connector, text behind subject)",
+      "fonts": {
+        "lead": {
+          "families": [
+            "Poppins",
+            "Montserrat",
+            "Inter"
+          ],
+          "style": "Light",
+          "size": 4.6
+        },
+        "hero": {
+          "families": [
+            "Poppins",
+            "Montserrat",
+            "Nunito"
+          ],
+          "style": "ExtraBold",
+          "size": 5.6
+        },
+        "small": {
+          "families": [
+            "Poppins",
+            "Inter"
+          ],
+          "style": "Regular",
+          "size": 1.8
+        }
+      },
+      "colors": {
+        "lead": "#FFFFFF",
+        "hero": "#3BFEFE",
+        "hero_alt": [
+          "#D4DB56",
+          "#3BFEFE",
+          "#FFFFFF"
+        ],
+        "small": "#FFFFFF"
+      },
+      "beat": {
+        "max_words": 4,
+        "max_lines": 3,
+        "max_chars_line": 12,
+        "build": "accumulate",
+        "pause_split": 0.3
+      },
+      "layout": {
+        "mode": "diagonal",
+        "x": 10,
+        "y": 16,
+        "justify": "left",
+        "line_gap": 0.9
+      },
+      "reveal": {
+        "frames": 6,
+        "blur": 20,
+        "rise": 30,
+        "scale_from": 100,
+        "opacity_from": 0,
+        "per": "word"
+      },
+      "exit": {
+        "type": "smear",
+        "frames": 4
+      },
+      "behind_subject": true,
+      "punch": {
+        "on": "none",
+        "scales": [
+          100,
+          100
+        ],
+        "hero_push": 0
+      },
+      "grade": {
+        "vignette": 0.25,
+        "grain": 0.03,
+        "contrast": 1.12,
+        "saturation": 1.1,
+        "warmth": 0.15
+      },
+      "sfx": {
+        "hero": "swish",
+        "beat_in": null,
+        "card": "whoosh",
+        "ramp": "whoosh_long"
+      },
+      "cards": false
+    },
+    "editorial-minimal": {
+      "name": "Editorial Minimal (one word at a time + display serif heroes)",
+      "fonts": {
+        "lead": {
+          "families": [
+            "Inter",
+            "Helvetica Neue",
+            "Neue Haas Grotesk Display"
+          ],
+          "style": "Bold",
+          "size": 3.4
+        },
+        "hero": {
+          "families": [
+            "Instrument Serif",
+            "Playfair Display",
+            "Bodoni Moda"
+          ],
+          "style": "Italic",
+          "size": 8.5
+        },
+        "brand": {
+          "families": [
+            "Inter",
+            "Archivo Black"
+          ],
+          "style": "Black",
+          "size": 7.0
+        },
+        "small": {
+          "families": [
+            "Instrument Serif",
+            "Playfair Display"
+          ],
+          "style": "Italic",
+          "size": 1.9
+        }
+      },
+      "colors": {
+        "lead": "#FFFFFF",
+        "hero": "#F4F1EA",
+        "brand": "#111DEA",
+        "brand_grad": [
+          "#FFFFFF",
+          "#111DEA"
+        ],
+        "small": "#FFFFFF",
+        "card_bg": "#EFEFEF",
+        "card_alt_bg": "#111DEA"
+      },
+      "beat": {
+        "max_words": 1,
+        "max_lines": 1,
+        "max_chars_line": 14,
+        "build": "single",
+        "pause_split": 0.25
+      },
+      "layout": {
+        "mode": "center-low",
+        "x": 50,
+        "y": 56,
+        "justify": "center",
+        "line_gap": 1.0,
+        "hero_y": 13
+      },
+      "reveal": {
+        "frames": 4,
+        "blur": 22,
+        "rise": 0,
+        "scale_from": 100,
+        "opacity_from": 0,
+        "per": "word"
+      },
+      "exit": {
+        "type": "cut",
+        "frames": 0
+      },
+      "behind_subject": false,
+      "punch": {
+        "on": "sentence",
+        "scales": [
+          100,
+          108
+        ],
+        "hero_push": 0
+      },
+      "grade": {
+        "vignette": 0.5,
+        "grain": 0.04,
+        "contrast": 1.05,
+        "saturation": 0.85
+      },
+      "sfx": {
+        "hero": "riser_short",
+        "beat_in": null,
+        "card": "whoosh",
+        "glitch": "glitch"
+      },
+      "cards": true,
+      "auto_hero": false
+    },
+    "collage": {
+      "name": "Paper Collage (label captions + torn-paper cut-out scenes)",
+      "fonts": {
+        "lead": {
+          "families": [
+            "Inter",
+            "Helvetica Neue",
+            "Arial"
+          ],
+          "style": "Bold",
+          "size": 1.9,
+          "allCaps": true
+        },
+        "hero": {
+          "families": [
+            "Libre Caslon Text",
+            "Playfair Display",
+            "Times New Roman"
+          ],
+          "style": "Bold",
+          "size": 5.0,
+          "allCaps": true
+        },
+        "side": {
+          "families": [
+            "Inter",
+            "Helvetica Neue"
+          ],
+          "style": "Bold",
+          "size": 5.2
+        },
+        "mono": {
+          "families": [
+            "Space Mono",
+            "Courier Prime",
+            "Courier New"
+          ],
+          "style": "Regular",
+          "size": 1.6
+        }
+      },
+      "colors": {
+        "lead": "#FFFFFF",
+        "label_bg": "#000000",
+        "hero": "#111111",
+        "hero_paper": "#F4F0E6",
+        "marker": "#D32321",
+        "ink_circle": "#3B2BE0",
+        "confetti": [
+          "#D32321",
+          "#F2D33C",
+          "#111111"
+        ],
+        "paper": "#E9E4D6"
+      },
+      "beat": {
+        "max_words": 2,
+        "max_lines": 1,
+        "max_chars_line": 18,
+        "build": "replace",
+        "pause_split": 0.25
+      },
+      "layout": {
+        "mode": "label-bottom",
+        "x": 50,
+        "y": 76,
+        "justify": "center",
+        "line_gap": 1.0
+      },
+      "reveal": {
+        "frames": 0,
+        "blur": 0,
+        "rise": 0,
+        "scale_from": 100,
+        "opacity_from": 100,
+        "per": "beat"
+      },
+      "exit": {
+        "type": "cut",
+        "frames": 0
+      },
+      "behind_subject": false,
+      "punch": {
+        "on": "sentence",
+        "scales": [
+          100,
+          110
+        ],
+        "hero_push": 0
+      },
+      "grade": {
+        "vignette": 0.2,
+        "grain": 0.08,
+        "contrast": 1.05,
+        "saturation": 0.95
+      },
+      "sfx": {
+        "hero": "paper_slap",
+        "beat_in": null,
+        "card": "paper_whoosh",
+        "stamp": "stamp",
+        "tick": "pen_tick",
+        "marker": "marker"
+      },
+      "cards": true,
+      "stop_motion_fps": 12,
+      "auto_hero": false,
+      "layout_landscape": {
+        "mode": "label-bottom",
+        "x": 50,
+        "y": 88,
+        "justify": "center",
+        "line_gap": 1.0
+      },
+      "keep_punct": true
+    },
+    "regional-podcast": {
+      "name": "Regional Podcast (Tanglish mixed-size lines, split-screen B-roll)",
+      "fonts": {
+        "lead": {
+          "families": [
+            "Poppins",
+            "Inter"
+          ],
+          "style": "Bold",
+          "size": 3.2
+        },
+        "hero": {
+          "families": [
+            "Poppins",
+            "Inter"
+          ],
+          "style": "Black",
+          "size": 6.2
+        },
+        "small": {
+          "families": [
+            "Inter",
+            "Poppins"
+          ],
+          "style": "Medium",
+          "size": 1.8
+        }
+      },
+      "colors": {
+        "lead": "#FFFFFF",
+        "hero": "#FAE054",
+        "hero_alt": [
+          [
+            "#7DF9FF",
+            "#2E9BFF"
+          ],
+          [
+            "#FFF27A",
+            "#FFB000"
+          ],
+          [
+            "#B8FF6A",
+            "#22D37A"
+          ]
+        ],
+        "small": "#FFFFFF",
+        "price": "#D9261C",
+        "strip": "#000000",
+        "card_bg": "#EEDDBE",
+        "hero_grad": [
+          "#FFF27A",
+          "#FFB000"
+        ],
+        "glow": 0.75
+      },
+      "beat": {
+        "max_words": 5,
+        "max_lines": 2,
+        "max_chars_line": 17,
+        "build": "accumulate",
+        "pause_split": 0.3
+      },
+      "layout": {
+        "mode": "lower-mid",
+        "x": 50,
+        "y": 64,
+        "justify": "center",
+        "line_gap": 0.9
+      },
+      "reveal": {
+        "frames": 4,
+        "blur": 12,
+        "rise": 14,
+        "scale_from": 90,
+        "opacity_from": 0,
+        "per": "word"
+      },
+      "exit": {
+        "type": "cut",
+        "frames": 0
+      },
+      "behind_subject": false,
+      "punch": {
+        "on": "sentence",
+        "scales": [
+          100,
+          112
+        ],
+        "hero_push": 4
+      },
+      "grade": {
+        "vignette": 0.3,
+        "grain": 0.0,
+        "contrast": 1.08,
+        "saturation": 1.15,
+        "warmth": 0.2
+      },
+      "sfx": {
+        "hero": "pop",
+        "beat_in": null,
+        "card": "whoosh",
+        "split": "swoosh_up"
+      },
+      "cards": true,
+      "split_screen": true,
+      "transition": "zoom"
+    },
+    "card-montage": {
+      "name": "Card Montage (cream/dark full-screen word cards between host shots)",
+      "fonts": {
+        "lead": {
+          "families": [
+            "Inter",
+            "Helvetica Neue",
+            "Arial"
+          ],
+          "style": "Bold",
+          "size": 3.0
+        },
+        "hero": {
+          "families": [
+            "Inter",
+            "Helvetica Neue"
+          ],
+          "style": "Black",
+          "size": 6.0
+        },
+        "script": {
+          "families": [
+            "Instrument Serif",
+            "Playfair Display",
+            "Pinyon Script"
+          ],
+          "style": "Italic",
+          "size": 5.5
+        },
+        "small": {
+          "families": [
+            "Inter",
+            "Helvetica Neue"
+          ],
+          "style": "Medium",
+          "size": 2.0
+        }
+      },
+      "colors": {
+        "lead": "#FFFFFF",
+        "hero": "#FFFFFF",
+        "accent": "#F81C20",
+        "card_bg": "#EEE9CF",
+        "card_fg": "#111111",
+        "card_dark_bg": "#0B0B0B",
+        "grid": "#2A2A2A",
+        "card_blue": "#1A1F8F"
+      },
+      "beat": {
+        "max_words": 4,
+        "max_lines": 3,
+        "max_chars_line": 12,
+        "build": "accumulate",
+        "pause_split": 0.3
+      },
+      "layout": {
+        "mode": "center-low",
+        "x": 50,
+        "y": 58,
+        "justify": "center",
+        "line_gap": 1.0,
+        "card_x": 12,
+        "card_y": 30,
+        "card_justify": "left"
+      },
+      "reveal": {
+        "frames": 3,
+        "blur": 10,
+        "rise": 0,
+        "scale_from": 100,
+        "opacity_from": 0,
+        "per": "word"
+      },
+      "exit": {
+        "type": "cut",
+        "frames": 0
+      },
+      "behind_subject": false,
+      "punch": {
+        "on": "sentence",
+        "scales": [
+          100,
+          115
+        ],
+        "hero_push": 0
+      },
+      "grade": {
+        "vignette": 0.35,
+        "grain": 0.03,
+        "contrast": 1.06,
+        "saturation": 0.95
+      },
+      "sfx": {
+        "hero": "click",
+        "beat_in": "tick",
+        "card": "whoosh_short",
+        "marker": "marker"
+      },
+      "cards": true,
+      "card_every": 2.5
+    }
+  }
+}
