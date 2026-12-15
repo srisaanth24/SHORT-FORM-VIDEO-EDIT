@@ -9,7 +9,7 @@ H.264 video plus <out>.cues.json (the plan with every SFX cue) for mix_audio.py.
     python3 render_short.py plan.json --out part.mp4 --from 3 --to 6             # a section
 
 Needs: numpy, opencv-python, pillow, ffmpeg on PATH; onnxruntime for behind-subject text.
-Assets (fonts, models) come from fetch_assets.py (default ~/.cache/shortsedit_v1).
+Assets (fonts, models) come from fetch_assets.py (default ~/.cache/professionalshotss).
 """
 import argparse
 import json
@@ -25,7 +25,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRESETS = os.path.join(HERE, "..", "presets.json")
-ASSETS = os.path.expanduser("~/.cache/shortsedit_v1")
+ASSETS = os.path.expanduser("~/.cache/professionalshotss")
 cv2.setNumThreads(2)
 
 DEFAULT_TRANSITION = {"serif-swap": "whip", "pop-gradient": "zoom", "cinema-layered": "zoom",

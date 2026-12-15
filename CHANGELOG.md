@@ -2,6 +2,10 @@
 
 All notable changes to shortsedit_v1. Format follows Keep a Changelog; versions follow SemVer.
 
+## [1.1.1] - 2026-12-15
+### Fixed
+- `render_short.py` looked for assets in `~/.cache/shortsedit_v1` after the rename, so fonts fell back to a default. It now uses `~/.cache/professionalshotss` like the other scripts. `tools/check.py` now fails if scripts disagree on the cache folder.
+
 ## [1.1.0] - 2026-12-15
 ### Added
 - `sitecards` plugin: real website screenshots/recordings as glowing cards behind the head, with label pill, edge fade and speed-ramped entrance.

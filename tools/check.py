@@ -16,6 +16,12 @@ for p in skill.rglob("*.py"):
         if re.search(r"['\"]/(home|root|Users)/", line):
             errors.append(f"absolute path in {p.relative_to(root)}:{i}")
 
+cache_dirs = set()
+for p in skill.rglob("*.py"):
+    cache_dirs.update(re.findall(r"\.cache/([\w-]+)", p.read_text()))
+if len(cache_dirs) > 1:
+    errors.append(f"scripts disagree on the asset cache folder: {sorted(cache_dirs)}")
+
 presets = json.loads((skill / "presets.json").read_text())["presets"]
 for name, pr in presets.items():
     for key in ("fonts", "colors"):
