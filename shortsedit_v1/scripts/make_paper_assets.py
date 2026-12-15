@@ -6,7 +6,7 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 A = 'assets'; OUT = 'assets/paper'; os.makedirs(OUT, exist_ok=True)
-F = '/root/.cache/professionalshotss/fonts/'
+F = os.path.expanduser('~/.cache/professionalshotss/fonts/') + ''
 rng = np.random.default_rng(11)
 
 def font(name, size): return ImageFont.truetype(F + name, size)
@@ -121,7 +121,7 @@ save(pdf, 'pdf')
 # 3. NotebookLM card ---------------------------------------------------------------------------
 w, h = 360, 330
 im = Image.fromarray(tex('white_paperboard.png', w, h, (252, 249, 240))); card = im.convert('RGBA')
-logo = Image.open('/home/claude/dl/icons/x/package/light/notebooklm.png').convert('RGBA').resize((170, 170), Image.LANCZOS)
+logo = Image.open(os.environ.get('NOTEBOOKLM_LOGO', 'assets/notebooklm.png')).convert('RGBA').resize((170, 170), Image.LANCZOS)
 card.alpha_composite(logo, ((w - 170) // 2, 46))
 ImageDraw.Draw(card).text((w / 2, 268), 'NotebookLM', font=poppins('Bold', 40), fill=(28, 28, 32), anchor='mm')
 card.putalpha(mask_from_poly(w, h, torn_poly(w, h, '', amp=0)))

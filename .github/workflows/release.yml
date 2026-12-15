@@ -1,0 +1,19 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check.py
+      - run: bash tools/package_skill.sh
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/shortsedit_v1.skill
+            dist/shortsedit_v1.zip
+          generate_release_notes: true

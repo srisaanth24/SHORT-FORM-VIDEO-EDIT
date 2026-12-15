@@ -1,5 +1,9 @@
 # SHORT-FORM-VIDEO-EDIT
 
+![license](https://img.shields.io/badge/license-MIT-blue) ![python](https://img.shields.io/badge/python-3.9%2B-green) ![render](https://img.shields.io/badge/render-1080x1920%20%7C%2060fps-orange) ![CI](https://github.com/srisaanth24/SHORT-FORM-VIDEO-EDIT/actions/workflows/ci.yml/badge.svg)
+
+Free and open source, by [Srisaanth](https://srisaanth.vercel.app) ([QixArc](https://www.qixarc.com)), Madurai, India.
+
 **shortsedit_v1** is a Claude skill that edits Reels, Shorts and TikToks end to end, in code, with no
 editing app (no After Effects, Premiere or CapCut). You hand Claude a talking-head clip; it cuts the
 pauses, writes word-synced captions, adds memes, stickers, site recordings and sound effects, mixes the
@@ -45,8 +49,15 @@ shortsedit_v1/
     make_paper_assets.py    builds the paper pieces
     plugins/                accents.py, memecards.py, papercut.py, sitecards.py
     examples/               paper_plan_notebooklm.py, build_plan_free_ai_reel.py
-requirements.txt
+requirements.txt   LICENSE   CHANGELOG.md   ROADMAP.md   CONTRIBUTING.md   NOTICE.md
+docs/              QUICKSTART, INSTALL, FAQ, DEVELOPMENT
+tools/             check.py, package_skill.sh
+.github/           CI, release workflow, issue and PR templates
 ```
+
+## Docs
+[Quickstart](docs/QUICKSTART.md) · [Install](docs/INSTALL.md) · [FAQ](docs/FAQ.md) · [Development](docs/DEVELOPMENT.md) ·
+[Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Notices](NOTICE.md)
 
 ## Install
 
@@ -92,8 +103,12 @@ two meme cards, a FREE sticker and a flash at the #1 reveal. 1080x1920, 60 fps, 
 - Speed ramps only on B-roll and movement, never on someone talking to camera.
 - No commercial music, no other creators' watermarks, meme clips short and muted.
 
-## Credits and notes
+## Contributing
 
-Fonts come from Google Fonts / open sources; the paper textures from SubtlePatterns (CC BY-SA);
-logos from the LobeHub icon set. Check the licence of any meme or footage you use. No licence file
-is included yet: add one before others reuse this.
+Issues and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and pick an item from
+[ROADMAP.md](ROADMAP.md).
+
+## Licence and credits
+
+Code is [MIT](LICENSE). Fonts, textures, logos and models keep their own licences, listed in
+[NOTICE.md](NOTICE.md). Check the rights to any meme, music or footage you use.
