@@ -8,7 +8,7 @@
 
 ## As a Claude skill
 **Claude (web / desktop):** download `shortsedit_v1.skill` (or the zip) from the Releases page, then
-upload it in Settings > Capabilities > Skills (availability depends on your plan and organization).
+add it from the skills section of Claude's settings (availability depends on your plan and organization).
 
 **Claude Code:**
 ```bash
