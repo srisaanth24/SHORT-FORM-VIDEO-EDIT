@@ -17,7 +17,7 @@ use, and avoid other creators' watermarks. Nothing copyrighted is bundled.
 licences; see `NOTICE.md`.
 
 **How do I add my own style?** Add a preset to `presets.json` (fonts, colours, sizes, timings, grade) or
-write a plugin; see `shortsedit_v1/references/plan-format.md`.
+write a plugin; see `skills/shortsedit_v1/references/plan-format.md`.
 
 **Why is the cache folder called `professionalshotss`?** That was the skill's first name. It stays so
 existing installs keep working.

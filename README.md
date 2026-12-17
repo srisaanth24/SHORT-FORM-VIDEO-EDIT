@@ -1,8 +1,27 @@
-# SHORT-FORM-VIDEO-EDIT
+# video-edit-studio (SHORT-FORM-VIDEO-EDIT)
 
 ![license](https://img.shields.io/badge/license-MIT-blue) ![python](https://img.shields.io/badge/python-3.9%2B-green) ![render](https://img.shields.io/badge/render-1080x1920%20%7C%2060fps-orange) ![CI](https://github.com/srisaanth24/SHORT-FORM-VIDEO-EDIT/actions/workflows/ci.yml/badge.svg)
 
 Free and open source, by [Srisaanth](https://srisaanth.vercel.app) ([QixArc](https://www.qixarc.com)), Madurai, India.
+
+A Claude **plugin** with video-editing skills that run entirely in code. Skill 1 is **shortsedit_v1**.
+
+## Skills
+
+| # | Skill | Invoke | Status |
+|---|---|---|---|
+| 1 | [`shortsedit_v1`](skills/shortsedit_v1/SKILL.md): short-form talking-head editor | `/video-edit-studio:shortsedit_v1` | Stable |
+| 2 | `longformedit`: long-form YouTube edits | n/a | Planned |
+
+## Install the plugin
+
+```
+/plugin marketplace add srisaanth24/SHORT-FORM-VIDEO-EDIT
+/plugin install video-edit-studio@video-edit-studio-marketplace
+```
+Prefer a single file? Download `shortsedit_v1.skill` or `video-edit-studio-plugin.zip` from the Releases page. Details in [docs/INSTALL.md](docs/INSTALL.md).
+
+## shortsedit_v1
 
 **shortsedit_v1** is a Claude skill that edits Reels, Shorts and TikToks end to end, in code, with no
 editing app (no After Effects, Premiere or CapCut). You hand Claude a talking-head clip; it cuts the
@@ -31,46 +50,39 @@ beat, a visual change every 1-2.5 s, and a sound for every move.
 ## Repository layout
 
 ```
-shortsedit_v1/
-  SKILL.md                  the skill (workflow, rules, questions Claude asks before rendering)
-  presets.json              the 7 caption/motion styles
-  references/               style analysis, captions and type, motion and ramps, sound design,
-                            assets and memes, plan.json format
-  scripts/
-    fetch_assets.py         one-time download of fonts + face detector + segmentation model (~180 MB)
-    cut_silence.py          jump-cut pauses out of a raw recording
-    transcribe.py           word timestamps (faster-whisper) or from an SRT
-    plan_beats.py           words -> plan.json (beats, heroes, punch-ins, SFX cues)
-    render_short.py         the renderer (preview sheets, sections, full render)
-    make_sfx.py             sound kit
-    mix_audio.py            voice + SFX + bed mix to -14 LUFS
-    qa_render.sh            contact sheets, hook strip, loudness check
-    precompute_masks.py     person masks for paper-cut windows
-    make_paper_assets.py    builds the paper pieces
-    plugins/                accents.py, memecards.py, papercut.py, sitecards.py
-    examples/               paper_plan_notebooklm.py, build_plan_free_ai_reel.py
+.claude-plugin/             plugin.json, marketplace.json
+skills/
+  README.md                 index of skills + how to add one
+  shortsedit_v1/            skill 1
+    SKILL.md                the skill (workflow, rules, questions Claude asks before rendering)
+    presets.json            the 7 caption/motion styles
+    references/             style analysis, captions and type, motion, sound, memes, plan.json format
+    scripts/
+      fetch_assets.py       one-time download of fonts + face detector + segmentation model (~180 MB)
+      cut_silence.py        jump-cut pauses out of a raw recording
+      transcribe.py         word timestamps (faster-whisper) or from an SRT
+      plan_beats.py         words -> plan.json (beats, heroes, punch-ins, SFX cues)
+      render_short.py       the renderer (preview sheets, sections, full render)
+      make_sfx.py, mix_audio.py, qa_render.sh, precompute_masks.py, make_paper_assets.py
+      plugins/              accents.py, memecards.py, papercut.py, sitecards.py
+      examples/             paper_plan_notebooklm.py, build_plan_free_ai_reel.py
 requirements.txt   LICENSE   CHANGELOG.md   ROADMAP.md   CONTRIBUTING.md   NOTICE.md
-docs/              QUICKSTART, INSTALL, FAQ, DEVELOPMENT
-tools/             check.py, package_skill.sh
-.github/           CI, release workflow, issue and PR templates
+docs/                       QUICKSTART, INSTALL, FAQ, DEVELOPMENT
+tools/                      check.py, package_skill.sh
+.github/                    CI, release workflow, issue and PR templates
 ```
-
-## Docs
-[Quickstart](docs/QUICKSTART.md) · [Install](docs/INSTALL.md) · [FAQ](docs/FAQ.md) · [Development](docs/DEVELOPMENT.md) ·
-[Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Notices](NOTICE.md)
 
 ## Install
 
-As a Claude skill: zip the `shortsedit_v1/` folder (SKILL.md at its top level) and add it in Claude's
-skills settings, or copy the folder to `~/.claude/skills/shortsedit_v1/` for Claude Code. Then
-invoke it with `/shortsedit_v1`.
+As a plugin (see above), or as a single skill: upload `shortsedit_v1.skill` in Claude's skills settings,
+or copy `skills/shortsedit_v1/` to `~/.claude/skills/shortsedit_v1/` for Claude Code and invoke `/shortsedit_v1`.
 
 Standalone use of the scripts:
 
 ```bash
 pip install -r requirements.txt        # add --break-system-packages in Claude's workspace
 # ffmpeg must be on PATH
-python3 shortsedit_v1/scripts/fetch_assets.py   # fonts + models to ~/.cache/professionalshotss
+python3 skills/shortsedit_v1/scripts/fetch_assets.py   # fonts + models to ~/.cache/professionalshotss
 ```
 (The cache folder keeps its original name `professionalshotss` on purpose, since the scripts read it.)
 If the segmentation model can't download, text that should sit behind the speaker falls back to in front.
@@ -91,7 +103,7 @@ If the segmentation model can't download, text that should sit behind the speake
 
 ## Example: "3 Free AI Tools" reel
 
-`shortsedit_v1/scripts/examples/build_plan_free_ai_reel.py` is the plan behind a 43.9 s Tanglish reel:
+`skills/shortsedit_v1/scripts/examples/build_plan_free_ai_reel.py` is the plan behind a 43.9 s Tanglish reel:
 a seamless loop (last line cuts back to the hook), real site screenshots as `sitecards`, rank badges,
 two meme cards, a FREE sticker and a flash at the #1 reveal. 1080x1920, 60 fps, -14 LUFS.
 

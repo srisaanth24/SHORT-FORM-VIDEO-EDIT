@@ -6,23 +6,34 @@
 - About 180 MB of disk for fonts and the person-segmentation model
 - CPU is enough; a 1080p60 render runs at roughly 4-7 fps on 2 cores
 
-## As a Claude skill
+## As a plugin (all skills)
+**Claude Code:**
+```
+/plugin marketplace add srisaanth24/SHORT-FORM-VIDEO-EDIT
+/plugin install video-edit-studio@video-edit-studio-marketplace
+```
+Skills then appear as `/video-edit-studio:shortsedit_v1`. Update later with `/plugin marketplace update`.
+
+**From a zip:** download `video-edit-studio-plugin.zip` from the Releases page and add it as a plugin
+(Claude desktop: plugins settings; Claude Code: unzip and run `claude --plugin-dir <folder>`).
+
+## As a single Claude skill
 **Claude (web / desktop):** download `shortsedit_v1.skill` (or the zip) from the Releases page, then
 add it from the skills section of Claude's settings (availability depends on your plan and organization).
 
 **Claude Code:**
 ```bash
 git clone https://github.com/srisaanth24/SHORT-FORM-VIDEO-EDIT.git
-mkdir -p ~/.claude/skills && cp -r SHORT-FORM-VIDEO-EDIT/shortsedit_v1 ~/.claude/skills/
+mkdir -p ~/.claude/skills && cp -r SHORT-FORM-VIDEO-EDIT/skills/shortsedit_v1 ~/.claude/skills/
 ```
 Invoke with `/shortsedit_v1`.
 
-**Build the package yourself:** `bash tools/package_skill.sh` creates `dist/shortsedit_v1.skill`.
+**Build the package yourself:** `bash tools/package_skill.sh` creates `dist/shortsedit_v1.skill`, `dist/shortsedit_v1.zip` and `dist/video-edit-studio-plugin.zip`.
 
 ## First-run setup
 ```bash
-python3 shortsedit_v1/scripts/fetch_assets.py            # fonts, face detector, segmentation model
-python3 shortsedit_v1/scripts/fetch_assets.py --no-seg   # skip the model (text behind speaker falls back to in front)
+python3 skills/shortsedit_v1/scripts/fetch_assets.py            # fonts, face detector, segmentation model
+python3 skills/shortsedit_v1/scripts/fetch_assets.py --no-seg   # skip the model (text behind speaker falls back to in front)
 ```
 Files go to `~/.cache/professionalshotss`. If your network blocks some hosts, download the files
 listed in `fetch_assets.py` by hand into that folder.

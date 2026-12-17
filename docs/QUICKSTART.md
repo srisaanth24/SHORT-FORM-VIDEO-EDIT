@@ -15,9 +15,9 @@ speech ask for Tanglish captions.
 ## B. By hand
 ```bash
 pip install -r requirements.txt
-python3 shortsedit_v1/scripts/fetch_assets.py                       # once
+python3 skills/shortsedit_v1/scripts/fetch_assets.py                       # once
 
-S=shortsedit_v1/scripts
+S=skills/shortsedit_v1/scripts
 python3 $S/cut_silence.py raw.mp4 --out tight.mp4                   # jump-cut pauses
 ffmpeg -i tight.mp4 -vf "minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1" \
        -c:v libx264 -crf 10 -c:a aac -b:a 320k tight60.mp4          # 60 fps (slow, run in background)

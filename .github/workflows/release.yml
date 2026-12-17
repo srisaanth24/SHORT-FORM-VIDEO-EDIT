@@ -14,6 +14,6 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           files: |
-            dist/shortsedit_v1.skill
-            dist/shortsedit_v1.zip
+            dist/*.skill
+            dist/*.zip
           generate_release_notes: true

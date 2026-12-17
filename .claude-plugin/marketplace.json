@@ -1,0 +1,17 @@
+{
+  "name": "video-edit-studio-marketplace",
+  "owner": {
+    "name": "Srisaanth (QixArc)",
+    "email": "srisaanthspace@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "video-edit-studio",
+      "source": "./",
+      "description": "Code-only video editing skills for Claude. Skill 1: shortsedit_v1 for short-form talking-head edits.",
+      "version": "1.2.0",
+      "license": "MIT",
+      "keywords": ["video-editing", "reels", "shorts", "captions"]
+    }
+  ]
+}

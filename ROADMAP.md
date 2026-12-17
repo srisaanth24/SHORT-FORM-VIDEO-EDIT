@@ -2,6 +2,11 @@
 
 Ideas for developing shortsedit_v1 further. Open an issue to discuss or claim one.
 
+**Plugin**
+- [ ] Skill 2: `longformedit` (long-form YouTube edits, code-rendered 3D / documentary style)
+- [ ] Slash commands for common flows (`/make-cover`, `/caption-only`)
+- [ ] Submit to community plugin marketplaces
+
 **Speed**
 - [ ] Faster rendering (C/Cython hot loops, cached segmentation masks, optional GPU path)
 - [ ] Resumable renders and chunked parallel rendering
